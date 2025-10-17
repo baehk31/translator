@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>강력한 다국어 번역기 (모바일 대응)</title>
+    <title>강력한 다국어 번역기 (오류 수정)</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
 
@@ -48,14 +48,8 @@
         }
 
         @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .header {
@@ -65,7 +59,6 @@
             text-align: center;
             font-size: 1.5rem;
             font-weight: 700;
-            letter-spacing: 1px;
         }
 
         .main-content {
@@ -73,13 +66,6 @@
             flex-direction: column;
             background-color: #d3c9e6;
             gap: 1px;
-        }
-
-        /* 데스크톱 화면 대응 (768px 이상) */
-        @media (min-width: 768px) {
-            .main-content {
-                flex-direction: row;
-            }
         }
 
         .textarea-section {
@@ -93,14 +79,12 @@
         .textarea-section textarea {
             width: 100%;
             height: 200px;
-            background-color: #fff;
             border: 2px solid transparent;
             border-radius: var(--border-radius);
             padding: 15px;
-            font-family: 'Poppins', sans-serif;
+            font-family: inherit;
             font-size: 1rem;
             resize: none;
-            color: var(--dark-color);
             transition: border-color 0.3s, box-shadow 0.3s;
         }
 
@@ -110,36 +94,21 @@
             box-shadow: 0 0 0 4px rgba(94, 84, 142, 0.2);
         }
 
-        #output-text {
-            background-color: #f8f9fa;
-        }
+        #input-text { background-color: #fff; }
+        #output-text { background-color: #f8f9fa; }
 
-        .controls {
-            padding: 25px;
+        .controls-wrapper {
+            padding: 20px;
             background-color: #fff;
             border-top: 1px solid #d3c9e6;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 20px;
-        }
-        
-        /* 데스크톱 화면 대응 (768px 이상) */
-        @media (min-width: 768px) {
-            .controls {
-                flex-direction: row;
-                justify-content: space-between;
-            }
         }
 
-        .language-selector-wrapper {
-            width: 100%;
-        }
-        
-        @media (min-width: 768px) {
-            .language-selector-wrapper {
-                 max-width: 300px;
-            }
+        .language-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
         }
 
         .language-selector {
@@ -149,7 +118,6 @@
             border-radius: var(--border-radius);
             border: 2px solid #d3c9e6;
             background-color: #fff;
-            color: var(--dark-color);
             cursor: pointer;
             appearance: none;
             background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
@@ -157,16 +125,34 @@
             background-position: right 1rem center;
             background-size: 1em;
             transition: border-color 0.3s;
-        }
-        
-        .language-selector:hover {
-            border-color: var(--secondary-color);
+            flex: 1;
         }
 
         .language-selector:focus {
             outline: none;
             border-color: var(--primary-color);
             box-shadow: 0 0 0 4px rgba(94, 84, 142, 0.2);
+        }
+        
+        #swap-btn {
+            background: none;
+            border: 2px solid #d3c9e6;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            transition: transform 0.3s, background-color 0.3s, border-color 0.3s;
+        }
+        
+        #swap-btn:hover {
+            transform: rotate(180deg);
+            background-color: #f2e9f4;
+            border-color: var(--primary-color);
         }
         
         .translate-button {
@@ -180,33 +166,29 @@
             font-weight: 600;
             cursor: pointer;
             transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
-            box-shadow: 0 4px 15px rgba(94, 84, 142, 0.2);
-        }
-        
-        @media (min-width: 768px) {
-             .translate-button {
-                 max-width: 300px;
-            }
         }
 
         .translate-button:hover {
             background-color: #4a4172;
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(94, 84, 142, 0.3);
-        }
-        
-        .translate-button:active {
-            transform: translateY(0);
         }
 
         .error-message {
             color: var(--error-color);
             text-align: center;
-            padding: 10px 20px;
-            background-color: #fdd;
-            border-top: 1px solid #d3c9e6;
+            padding: 10px;
+            background-color: #ffebee;
+            border-radius: var(--border-radius);
             display: none;
             font-weight: 600;
+            margin-top: 15px;
+        }
+        
+        /* 모바일 대응 */
+        @media (min-width: 768px) {
+            .main-content {
+                flex-direction: row;
+            }
         }
     </style>
 </head>
@@ -224,108 +206,29 @@
                 <textarea id="output-text" placeholder="번역 결과" readonly></textarea>
             </div>
         </div>
-        <div class="controls">
-            <div class="language-selector-wrapper">
-                 <select id="language-selector" class="language-selector"></select>
+        <div class="controls-wrapper">
+            <div class="language-controls">
+                <select id="source-lang" class="language-selector"></select>
+                <button id="swap-btn" title="언어 교환">⇄</button>
+                <select id="target-lang" class="language-selector"></select>
             </div>
             <button id="translate-btn" class="translate-button">번역하기</button>
+            <div id="error-message" class="error-message"></div>
         </div>
-        <div id="error-message" class="error-message"></div>
     </div>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const inputText = document.getElementById('input-text');
             const outputText = document.getElementById('output-text');
-            const languageSelector = document.getElementById('language-selector');
+            const sourceLangSelector = document.getElementById('source-lang');
+            const targetLangSelector = document.getElementById('target-lang');
+            const swapBtn = document.getElementById('swap-btn');
             const translateBtn = document.getElementById('translate-btn');
             const errorMessage = document.getElementById('error-message');
 
             const languages = {
-                'en': '영어 (English)',
-                'es': '스페인어 (Spanish)',
-                'fr': '프랑스어 (French)',
-                'de': '독일어 (German)',
-                'it': '이탈리아어 (Italian)',
-                'pt': '포르투갈어 (Portuguese)',
-                'ru': '러시아어 (Russian)',
-                'ja': '일본어 (Japanese)',
-                'zh-CN': '중국어 (Simplified)',
                 'ko': '한국어 (Korean)',
-                'vi': '베트남어 (Vietnamese)',
-                'th': '태국어 (Thai)'
-            };
-
-            const populateLanguages = () => {
-                try {
-                    for (const [code, name] of Object.entries(languages)) {
-                        const option = document.createElement('option');
-                        option.value = code;
-                        option.textContent = name;
-                        languageSelector.appendChild(option);
-                    }
-                } catch (error) {
-                    displayError('언어 목록을 불러오는 데 실패했습니다.');
-                    console.error('Error populating languages:', error);
-                }
-            };
-            
-            const displayError = (message) => {
-                errorMessage.textContent = message;
-                errorMessage.style.display = 'block';
-            };
-
-            const hideError = () => {
-                errorMessage.style.display = 'none';
-            };
-
-            const translateText = async () => {
-                const text = inputText.value.trim();
-                const targetLang = languageSelector.value;
-                hideError();
-
-                if (!text) {
-                    displayError('번역할 텍스트를 입력해주세요.');
-                    return;
-                }
-
-                if (!targetLang) {
-                    displayError('번역할 언어를 선택해주세요.');
-                    return;
-                }
-                
-                outputText.value = '번역 중...';
-                const apiUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=auto|${targetLang}`;
-                
-                try {
-                    const response = await fetch(apiUrl);
-
-                    if (!response.ok) {
-                        throw new Error(`HTTP error! status: ${response.status}`);
-                    }
-                    
-                    const data = await response.json();
-                    
-                    if (data.responseStatus !== 200) {
-                        throw new Error(data.responseDetails || '번역 API에서 오류가 발생했습니다.');
-                    }
-                    
-                    if (data.responseData && data.responseData.translatedText) {
-                        outputText.value = data.responseData.translatedText;
-                    } else {
-                        outputText.value = '번역 결과를 가져올 수 없습니다.';
-                    }
-
-                } catch (error) {
-                    console.error('Translation failed:', error);
-                    displayError('번역에 실패했습니다. 네트워크 연결을 확인하거나 잠시 후 다시 시도해주세요.');
-                    outputText.value = '';
-                }
-            };
-
-            populateLanguages();
-            translateBtn.addEventListener('click', translateText);
-        });
-    </script>
-</body>
-</html>
+                'en': '영어 (English)',
+                'ja': '일본어 (Japanese)',
+                'zh-CN': '중국어 (Simplified
